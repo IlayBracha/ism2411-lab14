@@ -58,3 +58,30 @@ df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
 
 print("Updated data types:")
 print(df.dtypes)
+
+# Exercise 5:
+duplicates = df.duplicated().sum()
+
+print("Number of duplicate rows:")
+print(duplicates)
+
+if duplicates > 0:
+    df = df.drop_duplicates()
+
+print("Shape after removing duplicates:")
+print(df.shape)
+
+# Exercise 6:
+print("Descriptive statistics:")
+print(df.describe())
+
+# The maximum quantity is 9999, which is a data entry error.
+# I remove these rows because they are not real orders.
+
+# The minimum revenue is -3268.
+# I keep negative revenues because they represent customer returns.
+
+df = df[df["quantity_sold"] != 9999]
+
+print("Shape after removing incorrect quantities:")
+print(df.shape)
