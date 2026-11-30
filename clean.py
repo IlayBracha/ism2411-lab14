@@ -1,3 +1,14 @@
+# Self Assessment 1:
+# I think filling missing values is the hardest decision.
+# I would want to know why the values are missing before filling them.
+
+# Self Assessment 2:
+# I think my comments explain why I made each decision.
+
+# Self Assessment 3:
+# I was surprised that the maximum quantity was 9999
+# when the median was only 3.
+
 import pandas as pd
 
 # Exercise 1:
@@ -85,3 +96,16 @@ df = df[df["quantity_sold"] != 9999]
 
 print("Shape after removing incorrect quantities:")
 print(df.shape)
+
+# Exercise 7:
+df.to_csv("data/clean_sales.csv", index=False)
+
+clean_df = pd.read_csv("data/clean_sales.csv")
+
+print("Data types after reloading:")
+clean_df.info()
+
+clean_df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+
+print("Data types after parsing dates:")
+clean_df.info()
