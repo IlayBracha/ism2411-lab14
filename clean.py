@@ -21,3 +21,40 @@ df.columns = df.columns.str.lower().str.replace(" ", "_")
 
 print("Updated column names:")
 print(df.columns.tolist())
+
+# Exercise 3:
+print("Shape before cleaning:")
+print(df.shape)
+
+# I remove these rows because the order ID and date
+# are important information about each order.
+df = df.dropna(subset=["order_id", "order_date"])
+
+# I use the average because there are not many missing quantities.
+df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
+
+# I keep the rows with missing customer IDs and regions
+# because these sales still happened.
+
+print("Shape after cleaning:")
+print(df.shape)
+
+print("Missing values after cleaning:")
+print(df.isnull().sum())
+
+# Exercise 4:
+df["order_date"] = pd.to_datetime(df["order_date"], errors="coerce")
+
+print("Bad dates:")
+print(df["order_date"].isnull().sum())
+
+df["unit_price"] = df["unit_price"].str.replace("$", "", regex=False)
+df["unit_price"] = df["unit_price"].str.replace(",", "", regex=False)
+df["unit_price"] = df["unit_price"].astype(float)
+
+df["quantity_sold"] = df["quantity_sold"].astype(int)
+
+df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
+
+print("Updated data types:")
+print(df.dtypes)
